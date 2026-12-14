@@ -211,7 +211,7 @@ var payloadsList = [
     author: "ps4boot<br>ArabPixel, rmux",
     description: "Linux Loader for all consoles. Allocates 256MB VRAM.",
     specificFW: "5.05, 6.72 - latest",
-    categyory: "linux",
+    category: "linux",
     src: linuxPath + "linux-256mb.elf",
     needsPayloadLoader: true
   },
