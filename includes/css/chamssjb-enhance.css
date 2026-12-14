@@ -1,72 +1,84 @@
-/* Chamssjb UI Enhancement Layer (PS4 WebKit compatible) */
+/* Chamss Eddine Jbeniany - PlayStation 4 Animated UI & 3D Floating Contact Layer */
 
 body {
-    background-color: #0b1120 !important;
+    background-color: #040b1c !important;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
+#ps4-wallpaper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.mainContainer {
+    position: relative;
+    z-index: 1;
+}
+
 #initial-screen {
-    background:
-        radial-gradient(circle at 50% 18%, rgba(37, 99, 235, 0.28) 0%, rgba(15, 23, 42, 0) 52%),
-        radial-gradient(circle at 85% 82%, rgba(14, 165, 233, 0.16) 0%, rgba(15, 23, 42, 0) 45%),
-        radial-gradient(circle at 15% 78%, rgba(99, 102, 241, 0.14) 0%, rgba(15, 23, 42, 0) 45%),
-        linear-gradient(180deg, #0b1120 0%, #0f172a 100%);
-    gap: 8px;
+    background: transparent !important;
+    gap: 6px;
 }
 
 #exploit-main-screen {
-    background: linear-gradient(180deg, #0f172a 0%, #0b1120 100%) !important;
+    background: rgba(4, 11, 28, 0.72) !important;
 }
 
 /* Brand Banner */
 #brand-banner {
-    margin-bottom: 14px !important;
+    margin-bottom: 10px !important;
 }
 
 .chamss-brand-title {
-    font-size: clamp(2rem, 4.5vw, 3.4rem);
+    font-size: clamp(1.75rem, 4vw, 3.1rem);
     font-weight: 800;
-    letter-spacing: 0.06em;
-    line-height: 1.1;
+    letter-spacing: 0.04em;
+    line-height: 1.15;
     color: #e0f2fe;
-    background: linear-gradient(135deg, #ffffff 0%, #93c5fd 50%, #38bdf8 100%);
+    background: linear-gradient(135deg, #ffffff 0%, #93c5fd 48%, #38bdf8 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    text-shadow: 0 8px 30px rgba(56, 189, 248, 0.25);
+    filter: drop-shadow(0 6px 20px rgba(56, 189, 248, 0.35));
 }
 
 .chamss-brand-badge {
     display: inline-block;
-    margin-top: 8px;
-    padding: 4px 14px;
+    margin-top: 6px;
+    padding: 4px 15px;
     font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: #93c5fd;
-    background: rgba(37, 99, 235, 0.16);
-    border: 1px solid rgba(96, 165, 250, 0.35);
+    color: #bae6fd;
+    background: rgba(37, 99, 235, 0.22);
+    border: 1px solid rgba(96, 165, 250, 0.42);
     border-radius: 9999px;
+    box-shadow: 0 4px 16px rgba(37, 99, 235, 0.25);
 }
 
 /* Header Action Buttons */
 #initial-screen header button,
 #header2 button {
-    background: rgba(30, 41, 59, 0.75) !important;
-    border: 1px solid rgba(148, 163, 184, 0.22) !important;
-    border-radius: 10px !important;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    background: rgba(15, 23, 42, 0.72) !important;
+    border: 1px solid rgba(148, 163, 184, 0.26) !important;
+    border-radius: 11px !important;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
     transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease !important;
 }
 
 #initial-screen header button:hover,
 #header2 button:hover {
-    background: rgba(37, 99, 235, 0.3) !important;
-    border-color: rgba(96, 165, 250, 0.55) !important;
-    transform: translateY(-1px);
+    background: rgba(37, 99, 235, 0.36) !important;
+    border-color: rgba(147, 197, 253, 0.65) !important;
+    transform: translateY(-2px);
 }
 
-/* Glowing PlayStation Logo Button */
+/* Personal Photo Inside Glowing PlayStation Logo Button */
 #pslogo {
     background: transparent;
     border: none;
@@ -74,93 +86,191 @@ body {
     margin: 6px 0;
 }
 
+@keyframes psHaloPulse {
+    0%, 100% {
+        box-shadow:
+            0 0 0 6px rgba(59, 130, 246, 0.14),
+            0 0 38px rgba(37, 99, 235, 0.48),
+            inset 0 0 18px rgba(59, 130, 246, 0.25);
+    }
+    50% {
+        box-shadow:
+            0 0 0 12px rgba(56, 189, 248, 0.22),
+            0 0 58px rgba(56, 189, 248, 0.72),
+            inset 0 0 24px rgba(147, 197, 253, 0.35);
+    }
+}
+
 #ps-logo-container {
-    width: 168px;
-    height: 168px;
-    padding: 0 !important;
+    position: relative;
+    width: 172px;
+    height: 172px;
+    padding: 6px !important;
     border-radius: 9999px !important;
-    background: radial-gradient(circle at 35% 30%, rgba(59, 130, 246, 0.26), rgba(15, 23, 42, 0.75)) !important;
-    border: 2px solid rgba(96, 165, 250, 0.42);
-    box-shadow:
-        0 0 0 8px rgba(59, 130, 246, 0.08),
-        0 0 42px rgba(37, 99, 235, 0.38),
-        inset 0 0 24px rgba(59, 130, 246, 0.18);
-    transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease !important;
+    background: linear-gradient(135deg, #3b82f6 0%, #38bdf8 50%, #6366f1 100%) !important;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    animation: psHaloPulse 3.4s ease-in-out infinite;
+    transition: transform 0.3s ease !important;
 }
 
 #ps-logo-container:hover {
-    transform: scale(1.06) !important;
-    border-color: rgba(147, 197, 253, 0.8);
-    box-shadow:
-        0 0 0 12px rgba(59, 130, 246, 0.14),
-        0 0 56px rgba(56, 189, 248, 0.55),
-        inset 0 0 30px rgba(96, 165, 250, 0.28);
+    transform: scale(1.07) !important;
+}
+
+.chamss-avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 9999px;
+    border: 3px solid #040b1c;
+    display: block;
+}
+
+.chamss-ps-badge {
+    position: absolute;
+    right: -2px;
+    bottom: -2px;
+    width: 50px;
+    height: 50px;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 60%, #0ea5e9 100%);
+    border: 3px solid #040b1c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55), 0 0 14px rgba(56, 189, 248, 0.65);
 }
 
 #ps-logo {
-    width: 92px !important;
-    height: 92px !important;
-    filter: drop-shadow(0 6px 18px rgba(59, 130, 246, 0.55));
+    width: 26px !important;
+    height: 26px !important;
+    fill: #ffffff !important;
+    margin: 0 !important;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.4));
 }
 
 /* Click to start subtitle */
 #click-to-start-text {
-    font-size: clamp(1.2rem, 2.2vw, 1.65rem) !important;
+    font-size: clamp(1.15rem, 2vw, 1.55rem) !important;
     font-weight: 700 !important;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.03em;
     color: #f8fafc !important;
-    margin-top: 10px !important;
+    margin-top: 8px !important;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5);
 }
 
-/* Contact Pills */
+/* 3D Floating Contact Buttons */
+@keyframes float3d {
+    0%, 100% {
+        transform: translateY(0px) rotateX(0deg);
+    }
+    50% {
+        transform: translateY(-6px) rotateX(4deg);
+    }
+}
+
 .chamss-contact-bar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    margin-top: 8px;
-    margin-bottom: 4px;
+    gap: 14px;
+    margin: 12px 0 6px;
+    perspective: 700px;
 }
 
-.chamss-contact-pill {
+.btn-3d {
+    position: relative;
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    padding: 7px 15px;
-    font-size: 0.88rem;
-    font-weight: 600;
-    color: #e0f2fe !important;
-    text-decoration: none !important;
-    background: rgba(30, 41, 59, 0.72);
-    border: 1px solid rgba(96, 165, 250, 0.32);
-    border-radius: 9999px;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
-    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-}
-
-.chamss-contact-pill:hover {
-    background: rgba(37, 99, 235, 0.32);
-    border-color: rgba(147, 197, 253, 0.7);
+    gap: 9px;
+    padding: 11px 20px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
     color: #ffffff !important;
-    transform: translateY(-1px);
+    text-decoration: none !important;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    transform-style: preserve-3d;
+    animation: float3d 3.6s ease-in-out infinite;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.2s ease;
+    cursor: pointer;
 }
 
-.chamss-contact-pill svg {
+.btn-3d svg {
     margin: 0 !important;
     flex-shrink: 0;
-    color: #60a5fa;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.btn-3d:hover {
+    animation-play-state: paused;
+    transform: translateY(-4px) scale(1.04);
+    filter: brightness(1.1);
+}
+
+.btn-3d:active {
+    transform: translateY(3px) scale(0.98);
+}
+
+/* Email 3D Button (PlayStation Blue) */
+.btn-3d-email {
+    background: linear-gradient(145deg, #3b82f6 0%, #1d4ed8 100%);
+    box-shadow:
+        0 6px 0 #1e3a8a,
+        0 12px 24px rgba(37, 99, 235, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    animation-delay: 0s;
+}
+
+.btn-3d-email:active {
+    box-shadow:
+        0 2px 0 #1e3a8a,
+        0 6px 14px rgba(37, 99, 235, 0.4);
+}
+
+/* Phone 3D Button (Cyan / Emerald) */
+.btn-3d-phone {
+    background: linear-gradient(145deg, #10b981 0%, #047857 100%);
+    box-shadow:
+        0 6px 0 #064e3b,
+        0 12px 24px rgba(16, 185, 129, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    animation-delay: 0.6s;
+}
+
+.btn-3d-phone:active {
+    box-shadow:
+        0 2px 0 #064e3b,
+        0 6px 14px rgba(16, 185, 129, 0.4);
+}
+
+/* Instagram 3D Button (Signature Gradient) */
+.btn-3d-instagram {
+    background: linear-gradient(135deg, #f58529 0%, #dd2a7b 52%, #8134af 100%);
+    box-shadow:
+        0 6px 0 #5b186e,
+        0 12px 26px rgba(221, 42, 123, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.42);
+    animation-delay: 1.2s;
+}
+
+.btn-3d-instagram:active {
+    box-shadow:
+        0 2px 0 #5b186e,
+        0 6px 14px rgba(221, 42, 123, 0.42);
 }
 
 /* Compatibility Status */
 .compatibilityMessage {
-    margin: 4px 0 8px;
+    margin: 4px 0 6px;
 }
 
 #PS4FW,
 #exploitChainLabel {
-    font-size: 0.92rem !important;
-    color: rgba(203, 213, 225, 0.8) !important;
+    font-size: 0.9rem !important;
+    color: rgba(226, 232, 240, 0.85) !important;
     margin: 2px 0 !important;
 }
 
@@ -172,42 +282,43 @@ body {
 #settings-popup,
 #theme-popup,
 #choose-fanThreshold {
-    background: rgba(15, 23, 42, 0.82) !important;
-    border: 1px solid rgba(148, 163, 184, 0.18) !important;
-    border-radius: 16px !important;
-    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.42) !important;
+    background: rgba(10, 18, 38, 0.78) !important;
+    border: 1px solid rgba(148, 163, 184, 0.22) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.48) !important;
 }
 
 #choosejb-initial {
-    padding: 18px 24px !important;
-    margin-top: 6px;
+    padding: 16px 24px !important;
+    margin-top: 4px;
 }
 
 #choosejb-initial h3 {
-    font-size: 1rem !important;
-    color: #cbd5e1;
+    font-size: 0.98rem !important;
+    color: #e2e8f0;
     margin-bottom: 12px !important;
     letter-spacing: 0.02em;
 }
 
 #choosejb-initial label {
-    background: rgba(30, 41, 59, 0.8) !important;
-    border: 1px solid rgba(148, 163, 184, 0.2) !important;
-    border-radius: 10px !important;
+    background: rgba(30, 41, 59, 0.82) !important;
+    border: 1px solid rgba(148, 163, 184, 0.22) !important;
+    border-radius: 11px !important;
     padding: 8px 16px !important;
-    transition: border-color 0.2s ease, background-color 0.2s ease;
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
 }
 
 #choosejb-initial label:hover {
-    background: rgba(37, 99, 235, 0.22) !important;
-    border-color: rgba(96, 165, 250, 0.55) !important;
+    background: rgba(37, 99, 235, 0.28) !important;
+    border-color: rgba(96, 165, 250, 0.65) !important;
+    transform: translateY(-1px);
 }
 
 /* Scroll Down Button */
 #scrollDown {
-    bottom: 18px !important;
-    background: rgba(30, 41, 59, 0.65);
-    border: 1px solid rgba(148, 163, 184, 0.25);
+    bottom: 16px !important;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.3);
     border-radius: 9999px;
     padding: 6px;
     color: #93c5fd;
@@ -215,27 +326,32 @@ body {
 }
 
 #scrollDown:hover {
-    background: rgba(37, 99, 235, 0.35);
+    background: rgba(37, 99, 235, 0.4);
     transform: translateY(2px);
 }
 
 /* Debug Console */
 #DebugConsole {
-    background: rgba(2, 6, 23, 0.78) !important;
-    border: 1px solid rgba(148, 163, 184, 0.15);
+    background: rgba(2, 6, 23, 0.82) !important;
+    border: 1px solid rgba(148, 163, 184, 0.18);
     border-radius: 12px !important;
 }
 
-/* About Contact Info */
+/* About Popup Profile & Instagram QR Card */
 #contact-info {
     margin-top: 12px;
     padding-top: 12px;
-    border-top: 1px solid rgba(148, 163, 184, 0.2);
+    border-top: 1px solid rgba(148, 163, 184, 0.22);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
 }
 
 #contact-info a {
     color: #60a5fa !important;
     text-decoration: none;
+    font-weight: 600;
 }
 
 #contact-info a:hover {
@@ -243,11 +359,21 @@ body {
     color: #93c5fd !important;
 }
 
+.about-qr-thumb {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 2px solid rgba(221, 42, 123, 0.7);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+    flex-shrink: 0;
+}
+
 /* Footer */
 #site-footer {
-    background: #070b14 !important;
-    border-top: 1px solid rgba(148, 163, 184, 0.12);
-    color: rgba(148, 163, 184, 0.85) !important;
+    background: rgba(4, 11, 28, 0.88) !important;
+    border-top: 1px solid rgba(148, 163, 184, 0.16);
+    color: rgba(203, 213, 225, 0.88) !important;
     padding: 14px 16px !important;
     font-size: 0.82rem !important;
 }
@@ -255,6 +381,7 @@ body {
 #site-footer a {
     color: #93c5fd !important;
     text-decoration: none;
+    font-weight: 600;
 }
 
 #site-footer a:hover {
