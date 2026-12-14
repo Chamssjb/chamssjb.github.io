@@ -1,10 +1,16 @@
-CACHE MANIFEST
-# v4
+﻿CACHE MANIFEST
+# v5
 # Generated on 2026-11-18
 
 CACHE:
 ../../../
 ../../../index.html
+../../../includes/assets/icons/chamss-avatar.jpg
+../../../includes/assets/icons/chamss-avatar.jpg?v=2
+../../../includes/assets/icons/instagram-qr.jpg
+../../../includes/css/chamssjb-enhance.css?v=3
+../../../includes/js/initial.js?v=3
+../../../includes/js/ps4-wallpaper.js?v=3
 ../../../includes/assets/icons/cat-paw-btns.svg
 ../../../includes/assets/icons/cat-paw.svg
 ../../../includes/assets/icons/favicon.ico
