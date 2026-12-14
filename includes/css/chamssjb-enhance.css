@@ -1,0 +1,263 @@
+/* Chamssjb UI Enhancement Layer (PS4 WebKit compatible) */
+
+body {
+    background-color: #0b1120 !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+#initial-screen {
+    background:
+        radial-gradient(circle at 50% 18%, rgba(37, 99, 235, 0.28) 0%, rgba(15, 23, 42, 0) 52%),
+        radial-gradient(circle at 85% 82%, rgba(14, 165, 233, 0.16) 0%, rgba(15, 23, 42, 0) 45%),
+        radial-gradient(circle at 15% 78%, rgba(99, 102, 241, 0.14) 0%, rgba(15, 23, 42, 0) 45%),
+        linear-gradient(180deg, #0b1120 0%, #0f172a 100%);
+    gap: 8px;
+}
+
+#exploit-main-screen {
+    background: linear-gradient(180deg, #0f172a 0%, #0b1120 100%) !important;
+}
+
+/* Brand Banner */
+#brand-banner {
+    margin-bottom: 14px !important;
+}
+
+.chamss-brand-title {
+    font-size: clamp(2rem, 4.5vw, 3.4rem);
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    line-height: 1.1;
+    color: #e0f2fe;
+    background: linear-gradient(135deg, #ffffff 0%, #93c5fd 50%, #38bdf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 8px 30px rgba(56, 189, 248, 0.25);
+}
+
+.chamss-brand-badge {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 4px 14px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #93c5fd;
+    background: rgba(37, 99, 235, 0.16);
+    border: 1px solid rgba(96, 165, 250, 0.35);
+    border-radius: 9999px;
+}
+
+/* Header Action Buttons */
+#initial-screen header button,
+#header2 button {
+    background: rgba(30, 41, 59, 0.75) !important;
+    border: 1px solid rgba(148, 163, 184, 0.22) !important;
+    border-radius: 10px !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease !important;
+}
+
+#initial-screen header button:hover,
+#header2 button:hover {
+    background: rgba(37, 99, 235, 0.3) !important;
+    border-color: rgba(96, 165, 250, 0.55) !important;
+    transform: translateY(-1px);
+}
+
+/* Glowing PlayStation Logo Button */
+#pslogo {
+    background: transparent;
+    border: none;
+    outline: none;
+    margin: 6px 0;
+}
+
+#ps-logo-container {
+    width: 168px;
+    height: 168px;
+    padding: 0 !important;
+    border-radius: 9999px !important;
+    background: radial-gradient(circle at 35% 30%, rgba(59, 130, 246, 0.26), rgba(15, 23, 42, 0.75)) !important;
+    border: 2px solid rgba(96, 165, 250, 0.42);
+    box-shadow:
+        0 0 0 8px rgba(59, 130, 246, 0.08),
+        0 0 42px rgba(37, 99, 235, 0.38),
+        inset 0 0 24px rgba(59, 130, 246, 0.18);
+    transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease !important;
+}
+
+#ps-logo-container:hover {
+    transform: scale(1.06) !important;
+    border-color: rgba(147, 197, 253, 0.8);
+    box-shadow:
+        0 0 0 12px rgba(59, 130, 246, 0.14),
+        0 0 56px rgba(56, 189, 248, 0.55),
+        inset 0 0 30px rgba(96, 165, 250, 0.28);
+}
+
+#ps-logo {
+    width: 92px !important;
+    height: 92px !important;
+    filter: drop-shadow(0 6px 18px rgba(59, 130, 246, 0.55));
+}
+
+/* Click to start subtitle */
+#click-to-start-text {
+    font-size: clamp(1.2rem, 2.2vw, 1.65rem) !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.02em;
+    color: #f8fafc !important;
+    margin-top: 10px !important;
+}
+
+/* Contact Pills */
+.chamss-contact-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 8px;
+    margin-bottom: 4px;
+}
+
+.chamss-contact-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 15px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #e0f2fe !important;
+    text-decoration: none !important;
+    background: rgba(30, 41, 59, 0.72);
+    border: 1px solid rgba(96, 165, 250, 0.32);
+    border-radius: 9999px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.chamss-contact-pill:hover {
+    background: rgba(37, 99, 235, 0.32);
+    border-color: rgba(147, 197, 253, 0.7);
+    color: #ffffff !important;
+    transform: translateY(-1px);
+}
+
+.chamss-contact-pill svg {
+    margin: 0 !important;
+    flex-shrink: 0;
+    color: #60a5fa;
+}
+
+/* Compatibility Status */
+.compatibilityMessage {
+    margin: 4px 0 8px;
+}
+
+#PS4FW,
+#exploitChainLabel {
+    font-size: 0.92rem !important;
+    color: rgba(203, 213, 225, 0.8) !important;
+    margin: 2px 0 !important;
+}
+
+/* Glass Cards (HEN Selector, Exploit Panel, Payloads, Popups) */
+#choosejb-initial,
+#exploit-status-panel,
+#payloadsSection,
+#about-popup,
+#settings-popup,
+#theme-popup,
+#choose-fanThreshold {
+    background: rgba(15, 23, 42, 0.82) !important;
+    border: 1px solid rgba(148, 163, 184, 0.18) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.42) !important;
+}
+
+#choosejb-initial {
+    padding: 18px 24px !important;
+    margin-top: 6px;
+}
+
+#choosejb-initial h3 {
+    font-size: 1rem !important;
+    color: #cbd5e1;
+    margin-bottom: 12px !important;
+    letter-spacing: 0.02em;
+}
+
+#choosejb-initial label {
+    background: rgba(30, 41, 59, 0.8) !important;
+    border: 1px solid rgba(148, 163, 184, 0.2) !important;
+    border-radius: 10px !important;
+    padding: 8px 16px !important;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+#choosejb-initial label:hover {
+    background: rgba(37, 99, 235, 0.22) !important;
+    border-color: rgba(96, 165, 250, 0.55) !important;
+}
+
+/* Scroll Down Button */
+#scrollDown {
+    bottom: 18px !important;
+    background: rgba(30, 41, 59, 0.65);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 9999px;
+    padding: 6px;
+    color: #93c5fd;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+#scrollDown:hover {
+    background: rgba(37, 99, 235, 0.35);
+    transform: translateY(2px);
+}
+
+/* Debug Console */
+#DebugConsole {
+    background: rgba(2, 6, 23, 0.78) !important;
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    border-radius: 12px !important;
+}
+
+/* About Contact Info */
+#contact-info {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+#contact-info a {
+    color: #60a5fa !important;
+    text-decoration: none;
+}
+
+#contact-info a:hover {
+    text-decoration: underline;
+    color: #93c5fd !important;
+}
+
+/* Footer */
+#site-footer {
+    background: #070b14 !important;
+    border-top: 1px solid rgba(148, 163, 184, 0.12);
+    color: rgba(148, 163, 184, 0.85) !important;
+    padding: 14px 16px !important;
+    font-size: 0.82rem !important;
+}
+
+#site-footer a {
+    color: #93c5fd !important;
+    text-decoration: none;
+}
+
+#site-footer a:hover {
+    color: #ffffff !important;
+    text-decoration: underline;
+}
